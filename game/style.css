@@ -1,0 +1,74 @@
+/* DON'T WAKE HER — bold, thick-outlined, thumbnail-readable. One 1280x480 frame. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#12062a;font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}
+body{display:grid;place-items:center}
+#stage{position:relative;width:min(1280px,100vw);aspect-ratio:1280/480;background:#1d0b3d;overflow:hidden;box-shadow:0 18px 60px #000c}
+#room{position:absolute;inset:0;width:100%;height:100%;display:block}
+text{font-family:inherit;font-weight:900;text-anchor:middle;paint-order:stroke}
+.panelTitle{font-size:21px;fill:#7a2b00;letter-spacing:.5px}
+.orderLine{font-size:40px;fill:#111}
+.runeIcon{font-size:34px}
+.runeWord{font-size:14px;fill:#fff;stroke:#2b1055;stroke-width:3;letter-spacing:1px}
+#runeDots circle{fill:#d8c9a3;stroke:#111;stroke-width:3}
+#runeDots circle.lit{fill:#2ecc71}
+.bigIcon{font-size:44px}
+.takeWord{font-size:19px;fill:#2ecc71;stroke:#04240f;stroke-width:4}
+.plateWord{font-size:14px;fill:#ffd166}
+.plateWordLight{font-size:16px;fill:#e8fbff;stroke:#2b1055;stroke-width:3}
+.lockTitleSmall{font-size:18px;fill:#ffd166}
+.escapeSign{font-size:27px;fill:#fff;stroke:#6b4200;stroke-width:6}
+.openText{font-size:58px;fill:#173f5f;stroke:#fff;stroke-width:8}
+.openSub{font-size:26px;fill:#c47f00;stroke:#fff;stroke-width:5}
+.bubbleWord{font-size:18px;fill:#111}
+.zzz{font-size:30px;fill:#cdb4ff;stroke:#2b1055;stroke-width:4;animation:zfloat 2.4s ease-in-out infinite}
+@keyframes zfloat{50%{transform:translateY(-9px);opacity:.55}}
+.flame{transform-origin:center;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(1)}to{transform:scaleY(1.14) skewX(3deg)}}
+#dragon{animation:breathe 3.2s ease-in-out infinite;transform-origin:1080px 180px}
+@keyframes breathe{50%{transform:scale(1.018) translateY(3px)}}
+#eyelid{transition:transform .5s ease}
+.hot{cursor:pointer;outline:none;transition:filter .12s}
+.hot:hover,.hot:focus{filter:brightness(1.18) drop-shadow(0 0 7px #ffd166)}
+@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) drop-shadow(0 0 11px #ffd166)}}
+.hot.next{animation:pulse 1.5s ease-in-out infinite}
+.rune.lit rect{fill:#2ecc71}
+#spokes{transform-origin:622px 240px;transition:transform 1.1s cubic-bezier(.2,.8,.3,1)}
+#needle{transform-origin:999px 352px}
+#iceBlock{transition:opacity .7s ease,transform .7s ease;transform-origin:1175px 370px}
+.potion.locked{opacity:.35;filter:grayscale(.8)}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px)}45%{transform:translateX(7px)}70%{transform:translateX(-5px)}90%{transform:translateX(4px)}}
+.confettiBit{animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(190px) rotate(320deg);opacity:0}}
+
+#hud{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:6px 14px;background:#12062ae8;border-bottom:4px solid #ffd166;color:#fff;z-index:5}
+#title{font-size:25px;font-weight:900;color:#ffd166;white-space:nowrap}
+#title span{font-size:15px;color:#cdb4ff;font-weight:700}
+#steps{display:flex;gap:6px;margin-left:auto}
+.step{font-size:14px;font-weight:900;padding:4px 10px;border:3px solid #5b3a8e;border-radius:999px;color:#cdb4ff;background:#2b1055;white-space:nowrap}
+.step.now{border-color:#ffd166;color:#111;background:#ffd166;animation:pulse 1.5s infinite}
+.step.done{border-color:#2ecc71;color:#d8ffe9;background:#0d4d2e}
+#wake{font-size:16px;font-weight:900;background:#5b3a8e;border:3px solid #fff;border-radius:999px;padding:4px 13px;white-space:nowrap}
+#wake b{font-size:20px}
+#wake.danger{background:#ef233c}
+#hud button,#againBtn{font:inherit;font-weight:900;font-size:16px;border:3px solid #111;border-radius:999px;padding:6px 13px;background:#ffd166;color:#111;cursor:pointer;box-shadow:0 3px 0 #111;white-space:nowrap}
+kbd{font-size:11px;background:#111;color:#ffd166;border-radius:5px;padding:1px 5px}
+#tooltip{position:absolute;z-index:6;pointer-events:none;background:#111e;color:#ffd166;font-weight:900;font-size:16px;border:3px solid #ffd166;border-radius:10px;padding:5px 11px;transform:translate(-50%,-130%);white-space:nowrap}
+#bar{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;gap:16px;padding:6px 14px;background:#12062af2;border-top:4px solid #ffd166;z-index:5}
+#inventory{display:flex;align-items:center;gap:9px}
+.invLabel{font-size:24px}
+.slot{display:flex;align-items:center;gap:6px;min-width:122px;justify-content:center;border:3px dashed #5b3a8e;border-radius:12px;padding:5px 9px;color:#8f7bb8;background:#2b1055}
+.slotIcon{font-size:23px;filter:grayscale(1);opacity:.35}
+.slotName{font-weight:900;font-size:15px}
+.slot.got{border:3px solid #2ecc71;background:#0d4d2e;color:#d8ffe9;box-shadow:0 0 12px #2ecc7188}
+.slot.got .slotIcon{filter:none;opacity:1}
+.slot.pop{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.16) rotate(-2deg)}}
+#message{margin:0;color:#fff;font-size:18px;font-weight:700;line-height:1.25}
+#endCard{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#12062a55}
+#endCard[hidden]{display:none}
+.padCard{background:#dffaff;border:7px solid #111;border-radius:24px;padding:14px 30px;text-align:center;box-shadow:0 16px 0 #0009;max-width:470px}
+.padCard h2{margin:0 0 4px;font-size:30px;color:#173f5f}
+#endText{font-size:20px;font-weight:700;color:#173f5f;line-height:1.45}
+@media (max-width:900px){#title span{display:none}.step{padding:3px 6px;font-size:12px}}
+@media (max-width:700px){#message{font-size:14px}.slot{min-width:0}.slotName{display:none}#steps{display:none}}

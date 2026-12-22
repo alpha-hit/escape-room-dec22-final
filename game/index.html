@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DON'T WAKE HER — Escape the Dragon's Vault</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Don't Wake Her escape room game">
+  <svg id="room" viewBox="0 0 1280 480" role="img" aria-label="A dragon sleeping on gold beside a giant vault door, with rune stones, a gear dial and a key frozen in ice">
+    <defs>
+      <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b1055"/><stop offset=".6" stop-color="#1d0b3d"/><stop offset="1" stop-color="#12062a"/>
+      </linearGradient>
+      <radialGradient id="doorFace" cx=".4" cy=".3" r=".95">
+        <stop offset="0" stop-color="#ffe29a"/><stop offset=".55" stop-color="#f5b301"/><stop offset="1" stop-color="#c47f00"/>
+      </radialGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#dffaff"/><stop offset="1" stop-color="#7fd8f7"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="1280" height="480" fill="url(#cave)"/>
+    <ellipse cx="620" cy="235" rx="330" ry="215" fill="url(#glow)"/>
+    <!-- stalactites + cave sparkle -->
+    <g fill="#3d1a78"><path d="M0 52 L60 52 L30 128Z"/><path d="M180 52 L250 52 L215 112Z"/>
+      <path d="M980 52 L1050 52 L1015 118Z"/><path d="M1180 52 L1280 52 L1235 140Z"/></g>
+    <g fill="#cdb4ff"><circle cx="120" cy="86" r="3"/><circle cx="430" cy="74" r="3"/><circle cx="860" cy="80" r="3"/><circle cx="1120" cy="70" r="3"/></g>
+    <!-- torches -->
+    <g class="torch"><rect x="356" y="128" width="12" height="44" fill="#7a4a21"/><path class="flame" d="M362 92 q20 24 0 42 q-20-18 0-42Z" fill="#ff8500"/><path class="flame" d="M362 106 q11 14 0 26 q-11-12 0-26Z" fill="#ffd166"/></g>
+    <g class="torch"><rect x="876" y="128" width="12" height="44" fill="#7a4a21"/><path class="flame" d="M882 92 q20 24 0 42 q-20-18 0-42Z" fill="#ff8500"/><path class="flame" d="M882 106 q11 14 0 26 q-11-12 0-26Z" fill="#ffd166"/></g>
+    <!-- gold piles -->
+    <g fill="#f5b301" stroke="#8a5a00" stroke-width="4">
+      <path d="M0 480 Q160 398 340 480Z"/><path d="M900 480 Q1090 392 1280 480Z"/><path d="M420 480 Q620 428 830 480Z"/>
+    </g>
+    <g fill="#ffe29a"><circle cx="150" cy="446" r="11"/><circle cx="205" cy="458" r="9"/><circle cx="1050" cy="448" r="11"/><circle cx="1120" cy="460" r="9"/><circle cx="600" cy="460" r="9"/></g>
+    <g font-size="24"><text x="96" y="440">💎</text><text x="1160" y="436">👑</text><text x="700" y="458">💎</text></g>
+
+    <!-- ===== STEP 1: rune order ===== -->
+    <g id="runes">
+      <rect x="22" y="66" width="318" height="196" rx="18" fill="#fff3d6" stroke="#111" stroke-width="7"/>
+      <text x="181" y="96" class="panelTitle">① TAP THE RUNES IN ORDER</text>
+      <text x="181" y="140" class="orderLine">🌙 <tspan fill="#c47f00">→</tspan> ⭐ <tspan fill="#c47f00">→</tspan> 🔥</text>
+      <g id="runeDots"><circle cx="141" cy="160" r="9"/><circle cx="181" cy="160" r="9"/><circle cx="221" cy="160" r="9"/></g>
+      <g id="rune-flame" class="hot rune" data-label="Flame rune 🔥" tabindex="0">
+        <rect x="42" y="178" width="84" height="66" rx="14" fill="#5b3a8e" stroke="#111" stroke-width="6"/>
+        <text x="84" y="218" class="runeIcon">🔥</text><text x="84" y="240" class="runeWord">FLAME</text></g>
+      <g id="rune-moon" class="hot rune" data-label="Moon rune 🌙" tabindex="0">
+        <rect x="139" y="178" width="84" height="66" rx="14" fill="#5b3a8e" stroke="#111" stroke-width="6"/>
+        <text x="181" y="218" class="runeIcon">🌙</text><text x="181" y="240" class="runeWord">MOON</text></g>
+      <g id="rune-star" class="hot rune" data-label="Star rune ⭐" tabindex="0">
+        <rect x="236" y="178" width="84" height="66" rx="14" fill="#5b3a8e" stroke="#111" stroke-width="6"/>
+        <text x="278" y="218" class="runeIcon">⭐</text><text x="278" y="240" class="runeWord">STAR</text></g>
+    </g>
+    <!-- chest: Step 1 reward = brass gear -->
+    <g id="chest" class="hot" data-label="Treasure chest — the runes open it" tabindex="0">
+      <rect x="62" y="292" width="238" height="112" rx="16" fill="#8a4b1f" stroke="#111" stroke-width="7"/>
+      <rect x="62" y="292" width="238" height="34" rx="16" fill="#a85f28" stroke="#111" stroke-width="5"/>
+      <g id="gearInChest" style="display:none">
+        <text x="181" y="388" class="bigIcon">⚙️</text>
+        <text x="181" y="282" class="takeWord">TAKE THE GEAR!</text>
+      </g>
+      <g id="chestLock"><rect x="156" y="322" width="50" height="46" rx="10" fill="#ffd166" stroke="#111" stroke-width="6"/>
+        <circle cx="181" cy="340" r="8" fill="#111"/><path d="M176 344 h10 l4 16 h-18Z" fill="#111"/></g>
+      <text id="chestWord" x="181" y="396" class="plateWordLight">LOCKED BY RUNES</text>
+    </g>
+
+    <!-- ===== THE VAULT DOOR (the way out) ===== -->
+    <g id="vault" class="hot" data-label="The vault door — it needs the gold key" tabindex="0">
+      <circle cx="622" cy="240" r="168" fill="#173f5f" stroke="#081c2c" stroke-width="10"/>
+      <g id="doorShut">
+        <circle cx="622" cy="240" r="150" fill="url(#doorFace)" stroke="#6b4200" stroke-width="9"/>
+        <circle cx="622" cy="240" r="122" fill="none" stroke="#8a5a00" stroke-width="7" stroke-dasharray="4 14"/>
+        <g id="spokes" stroke="#6b4200" stroke-width="14" stroke-linecap="round">
+          <path d="M622 140V340M522 240H722M551 169l142 142M693 169L551 311"/>
+        </g>
+        <circle cx="622" cy="240" r="34" fill="#173f5f" stroke="#111" stroke-width="7"/>
+        <circle cx="622" cy="228" r="13" fill="#ffd166" stroke="#111" stroke-width="4"/>
+        <path d="M614 236 h16 l6 24 h-28Z" fill="#ffd166" stroke="#111" stroke-width="3"/>
+        <text x="622" y="118" class="escapeSign">🚪 ESCAPE!</text>
+      </g>
+      <g id="doorOpen" style="display:none">
+        <circle cx="622" cy="240" r="150" fill="#dffaff" stroke="#6b4200" stroke-width="9"/>
+        <path d="M520 370 L622 130 L724 370Z" fill="#fff7ae" opacity=".92"/>
+        <text x="622" y="238" class="openText">FREE!</text>
+        <text x="622" y="284" class="openSub">☀️ DAYLIGHT ↑</text>
+      </g>
+    </g>
+    <!-- the thief -->
+    <g id="thief">
+      <circle cx="428" cy="330" r="24" fill="#ffd9b3" stroke="#111" stroke-width="5"/>
+      <path d="M404 322 a24 24 0 0 1 48 0Z" fill="#111"/>
+      <circle cx="420" cy="332" r="3.5" fill="#111"/><circle cx="437" cy="332" r="3.5" fill="#111"/>
+      <path d="M408 356 q20-12 40 0 l6 52 h-52Z" fill="#118ab2" stroke="#111" stroke-width="5"/>
+      <path d="M452 372 q34 6 30 38 q-22 14-38-4Z" fill="#8a4b1f" stroke="#111" stroke-width="5"/>
+      <text x="470" y="398" font-size="20">💰</text>
+    </g>
+    <g id="bubble"><rect x="356" y="252" width="228" height="42" rx="20" fill="#fff" stroke="#111" stroke-width="5"/>
+      <text id="bubbleText" x="470" y="280" class="bubbleWord">Shh… she's asleep 🤫</text></g>
+
+    <!-- ===== THE DRAGON ===== -->
+    <g id="dragon">
+      <path d="M930 250 Q900 120 1020 84 Q1160 44 1246 130 Q1280 210 1210 262 Q1060 300 930 250Z" fill="#06d6a0" stroke="#04503c" stroke-width="8"/>
+      <path d="M1010 88 L986 56 L1048 66Z" fill="#ffd166" stroke="#111" stroke-width="5"/>
+      <path d="M1120 66 L1116 54 L1172 52Z" fill="#ffd166" stroke="#111" stroke-width="5"/>
+      <ellipse cx="1078" cy="150" rx="46" ry="40" fill="#fff" stroke="#111" stroke-width="6"/>
+      <circle id="pupil" cx="1078" cy="152" r="17" fill="#111"/>
+      <circle cx="1084" cy="145" r="5" fill="#fff"/>
+      <path id="eyelid" d="M1030 150 Q1078 108 1126 150 L1126 104 L1030 104Z" fill="#05b386"/>
+      <ellipse cx="1196" cy="208" rx="17" ry="12" fill="#04503c"/>
+      <path d="M1130 246 q44 26 92 4" fill="none" stroke="#04503c" stroke-width="8" stroke-linecap="round"/>
+      <path d="M1160 256 l10 26 l12-24Z" fill="#fff" stroke="#111" stroke-width="3"/>
+      <g fill="#ffd166"><circle cx="982" cy="196" r="10"/><circle cx="1018" cy="228" r="8"/></g>
+      <text id="zzz" x="1226" y="96" class="zzz">Z z z</text>
+    </g>
+
+    <!-- ===== STEP 2: gear dial (timing) ===== -->
+    <g id="dial" class="hot" data-label="Step 2 — fit the gear, stop the needle in the green" tabindex="0">
+      <rect x="920" y="276" width="158" height="132" rx="16" fill="#17202b" stroke="#ffd166" stroke-width="7"/>
+      <text x="999" y="302" class="lockTitleSmall">② GEAR DIAL</text>
+      <circle cx="999" cy="352" r="40" fill="#fff3d6" stroke="#111" stroke-width="6"/>
+      <path d="M972 325 A40 40 0 0 1 1026 325" fill="none" stroke="#2ecc71" stroke-width="14"/>
+      <g id="needle"><path d="M999 352 L999 320" stroke="#e63946" stroke-width="8" stroke-linecap="round"/></g>
+      <circle cx="999" cy="352" r="9" fill="#111"/>
+      <text id="dialWord" x="999" y="402" class="plateWord">NEEDS ⚙️ GEAR</text>
+    </g>
+
+    <!-- ===== STEP 3: melt the ice, take the key ===== -->
+    <g id="iceBox">
+      <rect x="1092" y="276" width="166" height="132" rx="16" fill="#17202b" stroke="#7fd8f7" stroke-width="7"/>
+      <text x="1175" y="302" class="lockTitleSmall">③ MELT THE ICE</text>
+      <g id="iceBlock">
+        <rect x="1136" y="312" width="78" height="58" rx="12" fill="url(#ice)" stroke="#fff" stroke-width="5" opacity=".94"/>
+        <text x="1175" y="354" class="bigIcon">🗝️</text>
+      </g>
+      <g id="keyFree" class="hot" data-label="Take the gold key" tabindex="0" style="display:none">
+        <text x="1175" y="358" class="bigIcon">🗝️</text>
+        <text x="1175" y="392" class="takeWord">TAKE THE KEY!</text>
+      </g>
+      <g id="potions">
+        <g id="potion-fire" class="hot potion" data-label="Fire potion 🔥 — melts ice" tabindex="0">
+          <rect x="1104" y="376" width="42" height="26" rx="8" fill="#ef233c" stroke="#111" stroke-width="4"/>
+          <text x="1125" y="396" font-size="18">🔥</text></g>
+        <g id="potion-frost" class="hot potion" data-label="Frost potion ❄️" tabindex="0">
+          <rect x="1154" y="376" width="42" height="26" rx="8" fill="#7fd8f7" stroke="#111" stroke-width="4"/>
+          <text x="1175" y="396" font-size="18">❄️</text></g>
+        <g id="potion-poison" class="hot potion" data-label="Poison potion ☠️" tabindex="0">
+          <rect x="1204" y="376" width="42" height="26" rx="8" fill="#9b5de5" stroke="#111" stroke-width="4"/>
+          <text x="1225" y="396" font-size="18">☠️</text></g>
+      </g>
+    </g>
+    <g id="confetti"></g>
+  </svg>
+
+  <header id="hud">
+    <div id="title">🐉 DON'T WAKE HER <span>— escape the dragon's vault!</span></div>
+    <div id="steps" aria-label="Progress">
+      <span class="step" id="step1">① RUNES</span><span class="step" id="step2">② GEAR</span>
+      <span class="step" id="step3">③ MELT</span><span class="step" id="step4">④ ESCAPE</span>
+    </div>
+    <div id="wake" title="Time until the dragon wakes">😴 WAKES IN <b id="clock">3:00</b></div>
+    <button id="hintBtn" type="button">💡 Hint <kbd>H</kbd></button>
+    <button id="restartBtn" type="button">↺ <kbd>R</kbd></button>
+  </header>
+
+  <div id="tooltip" hidden></div>
+
+  <footer id="bar">
+    <div id="inventory" aria-label="Inventory">
+      <span class="invLabel">🎒</span>
+      <div class="slot" id="slot-gear"><span class="slotIcon">⚙️</span><span class="slotName">GEAR</span></div>
+      <div class="slot" id="slot-key"><span class="slotIcon">🗝️</span><span class="slotName">GOLD KEY</span></div>
+    </div>
+    <p id="message" role="status"></p>
+  </footer>
+
+  <div id="endCard" hidden role="dialog" aria-label="Result">
+    <div class="padCard end">
+      <h2 id="endTitle">🎉 YOU ESCAPED!</h2>
+      <p id="endText"></p>
+      <button id="againBtn" type="button">↺ Play again <kbd>R</kbd></button>
+    </div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
